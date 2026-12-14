@@ -4,17 +4,22 @@ import Link from "next/link";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: "500",
+  weight: ["400", "500"],
 });
 
 type ProjectCardProps = {
-  href: string;
+  /** Omit when the case study page does not exist yet; renders without a link. */
+  href?: string;
   imageSrc: string;
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
   title: string;
-  role: string;
+  subtitle: string;
+  /** Cover background color (matches the image's own background). */
+  background: string;
+  /** Rendered image width as a fraction of the 760px cover; the image is centered both ways. */
+  imageScale: number;
   preload?: boolean;
 };
 
@@ -25,39 +30,52 @@ export function ProjectCard({
   imageWidth,
   imageHeight,
   title,
-  role,
+  subtitle,
+  background,
+  imageScale,
   preload = false,
 }: ProjectCardProps) {
-  return (
-    <article>
-      <Link
-        href={href}
-        className={`${inter.className} project-card-link group -m-2 block cursor-pointer rounded-[12px] p-2 [@media(hover:hover)]:hover:bg-[#F7F7F7]`}
+  const content = (
+    <>
+      <span
+        className={`project-card-cover-frame${href ? " is-interactive" : ""}`}
+        style={{ backgroundColor: background }}
       >
-        <span className="relative block overflow-hidden rounded-2xl">
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            width={imageWidth}
-            height={imageHeight}
-            preload={preload}
-            sizes="(min-width: 1200px) 760px, 100vw"
-            className="project-card-cover h-auto w-full rounded-2xl"
-          />
-          <span
-            aria-hidden="true"
-            className="project-card-overlay pointer-events-none absolute inset-0 rounded-2xl bg-[rgba(0,0,0,0)]"
-          />
-        </span>
-        <div className="mt-[16px]">
-          <h2 className="text-[20px] font-medium leading-[30px] tracking-normal text-black">
-            {title}
-          </h2>
-          <p className="mt-1 text-[16px] font-medium leading-[24px] tracking-normal text-[#7B7B7B]">
-            {role}
-          </p>
-        </div>
-      </Link>
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          width={imageWidth}
+          height={imageHeight}
+          preload={preload}
+          sizes="(min-width: 1200px) 760px, 100vw"
+          className="project-card-cover block h-auto max-w-none shrink-0"
+          style={{ width: `${imageScale * 100}%` }}
+        />
+        <span
+          aria-hidden="true"
+          className="project-card-overlay pointer-events-none absolute inset-0 bg-[rgba(0,0,0,0)]"
+        />
+      </span>
+      <span className="mt-4 block text-left">
+        <h2 className="text-[28px] font-medium leading-[34px] tracking-normal text-black">
+          {title}
+        </h2>
+        <p className="mt-2 text-[16px] font-normal leading-[24px] tracking-normal text-[#979797]">
+          {subtitle}
+        </p>
+      </span>
+    </>
+  );
+
+  return (
+    <article className={inter.className}>
+      {href ? (
+        <Link href={href} className="project-card-link group block cursor-pointer">
+          {content}
+        </Link>
+      ) : (
+        <div className="project-card-link block">{content}</div>
+      )}
     </article>
   );
 }

@@ -9,6 +9,11 @@ const inter = Inter({
   weight: "400",
 });
 
+const interMedium = Inter({
+  subsets: ["latin"],
+  weight: "500",
+});
+
 export default function Home() {
   return (
     <div className="bg-white">
@@ -17,10 +22,28 @@ export default function Home() {
         <main>
           <HomeHero className={inter.className} />
 
-          <section
-            className="mt-[88px] md:mt-[112px] min-[1200px]:mt-[128px]"
-            aria-label="Selected work"
-          >
+          <section aria-label="Selected work">
+            <div className={`work-separator ${interMedium.className} text-[16px] font-medium leading-6`}>
+              <span>Work</span>
+            </div>
+
+            {/* No LA Metro case study page exists yet, so this card is not linked. */}
+            <ScrollReveal>
+              <ProjectCard
+                imageSrc="/images/la-metro-map.png"
+                imageAlt="LA Metro light map: a wooden wall map with illuminated train lines"
+                imageWidth={1024}
+                imageHeight={1024}
+                title="LA Metro Light Map"
+                subtitle="Bringing LA trains to the wall."
+                background="#F9EDC4"
+                imageScale={344 / 760}
+                preload
+              />
+            </ScrollReveal>
+
+            <hr className="project-divider" />
+
             <ScrollReveal>
               <ProjectCard
                 href="/greencure"
@@ -28,23 +51,26 @@ export default function Home() {
                 imageAlt="GreenCure mobile app screens on two phones"
                 imageWidth={1520}
                 imageHeight={1268}
-                title="Simplifying plant care and recovery"
-                role="Researcher + Product Designer"
-                preload
+                title="GreenCure"
+                subtitle="Taking the guesswork out of plant care."
+                background="#D6F3A1"
+                imageScale={0.8}
               />
             </ScrollReveal>
 
-            <hr className="my-8 h-px w-full border-0 bg-[#E6E6E6] min-[1200px]:my-12" />
+            <hr className="project-divider" />
 
-            <ScrollReveal delay={70}>
+            <ScrollReveal>
               <ProjectCard
                 href="/complyai"
                 imageSrc="/images/complyai-cover.png"
                 imageAlt="ComplyAI gap analysis dashboard on a laptop"
                 imageWidth={1520}
                 imageHeight={1268}
-                title="Designing a clearer path to AI compliance"
-                role="Researcher + Product Designer"
+                title="ComplyAI"
+                subtitle="Designing a clearer path to AI compliance."
+                background="#F6F5FC"
+                imageScale={0.85}
               />
             </ScrollReveal>
           </section>

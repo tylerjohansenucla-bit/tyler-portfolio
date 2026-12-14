@@ -713,6 +713,61 @@ html.artwork-lightbox-open body > :not(.artwork-lightbox) {
   }
 }
 
+.project-card-cover-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 760 / 458;
+  overflow: hidden;
+  border-radius: 25px;
+}
+
+.work-separator {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  width: 100%;
+  margin-top: calc(var(--project-gap) + 24px);
+  margin-bottom: var(--project-gap);
+  color: #dbdbdb;
+}
+
+.work-separator::before,
+.work-separator::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: #dbdbdb;
+}
+
+.project-divider {
+  width: 100%;
+  max-width: 760px;
+  height: 1px;
+  margin: var(--project-gap) 0;
+  border: 0;
+  background: #dbdbdb;
+}
+
+:root {
+  --project-gap: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --project-gap: 64px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --project-gap: 79px;
+  }
+}
+
 .project-card-link {
   transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -730,12 +785,12 @@ html.artwork-lightbox-open body > :not(.artwork-lightbox) {
 }
 
 @media (hover: hover) {
-  .project-card-link:hover .project-card-cover {
+  .project-card-cover-frame.is-interactive:hover .project-card-cover {
     opacity: 0.93;
     transform: scale(1.01);
   }
 
-  .project-card-link:hover .project-card-overlay {
+  .project-card-cover-frame.is-interactive:hover .project-card-overlay {
     background-color: rgba(0, 0, 0, 0.04);
   }
 }
