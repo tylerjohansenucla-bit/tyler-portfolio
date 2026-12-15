@@ -7,7 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: "500",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -15,21 +15,6 @@ export const metadata: Metadata = {
   description:
     "I draw people, study people, and design for them. Anthropology + Digital Humanities @ UCLA.",
 };
-
-const heroPhotos = [
-  {
-    src: "/images/about/car-tyler.png",
-    alt: "Tyler smiling in a car wearing a hat and sunglasses",
-    width: 492,
-    height: 354,
-  },
-  {
-    src: "/images/about/tyler-sunset.png",
-    alt: "Tyler standing on a beach at sunset",
-    width: 492,
-    height: 480,
-  },
-] as const;
 
 const experiences = [
   {
@@ -48,30 +33,26 @@ const experiences = [
   },
 ] as const;
 
-const lifestylePhotos = [
+const outdoorPhotos = [
   {
-    src: "/images/about/vinyl-single.png",
-    alt: "The Rainbow Goblins vinyl record",
-    width: 412,
-    height: 410,
+    src: "/images/about/outdoors-beach.jpeg",
+    alt: "Tyler crouching on a beach facing a sea lion",
+    location: "Garrapata",
   },
   {
     src: "/images/about/tyler-dog.png",
     alt: "Tyler crouching beside a white dog",
-    width: 362,
-    height: 410,
+    location: "Hvar",
   },
   {
     src: "/images/about/tyler-cave.png",
     alt: "Tyler walking between tall rock walls",
-    width: 308,
-    height: 410,
+    location: "Joshua Tree",
   },
   {
-    src: "/images/about/vinyl-collection.png",
-    alt: "A shelf of vinyl records",
-    width: 306,
-    height: 410,
+    src: "/images/about/outdoors-sailing.jpeg",
+    alt: "Tyler smiling while driving a boat on the water",
+    location: "Dubrovnik",
   },
 ] as const;
 
@@ -102,7 +83,7 @@ const artworks = [
   },
 ] as const;
 
-const dividerClassName = "h-px w-full border-0 bg-[#E6E6E6]";
+const dividerClassName = "about-divider";
 
 export default function AboutPage() {
   return (
@@ -112,22 +93,24 @@ export default function AboutPage() {
 
         <main className={inter.className}>
           <section
-            className="mt-16 flex flex-col gap-8 md:mt-20 min-[768px]:flex-row min-[768px]:items-start min-[768px]:justify-between min-[768px]:gap-12 min-[1200px]:mt-24"
+            className="mt-[106px] flex flex-col gap-10 min-[768px]:flex-row min-[768px]:items-start min-[768px]:justify-between min-[768px]:gap-8"
             aria-label="Introduction"
           >
-            <ScrollReveal className="min-w-0 max-w-[428px]">
+            <ScrollReveal className="min-w-0 max-w-[472px]">
               <h1 className="text-[32px] font-medium leading-[1.25] tracking-normal text-black">
-                I Draw People
+                Understanding
                 <br />
-                Study People
+                people, then
                 <br />
-                and Design for Them
+                designing for them.
               </h1>
-              <p className="mt-5 text-[20px] font-medium leading-[1.5] tracking-normal text-[#7B7B7B]">
-                I’m a designer because I’m curious about why people do what they
-                do. It’s what pulled me from Anthropology into product design.
+              <p className="mt-[28px] text-[20px] font-normal leading-[1.5] tracking-normal text-[#7B7B7B]">
+                Why Anthropology? Well, my curiosity about human behavior led me
+                to product design, where I found an opportunity to turn my
+                understanding of people into meaningful experiences through
+                technology.
               </p>
-              <p className="mt-4 text-[20px] font-medium leading-[1.5] tracking-normal text-[#7B7B7B]">
+              <p className="mt-4 text-[20px] font-normal leading-[1.5] tracking-normal text-[#7B7B7B]">
                 I gravitate toward design that makes everyday moments feel a
                 little more thoughtful, focusing on the small stuff people
                 interact with on repeat. The goal isn’t just making a product
@@ -137,26 +120,32 @@ export default function AboutPage() {
 
             <ScrollReveal
               delay={70}
-              className="flex w-full shrink-0 flex-col gap-4 min-[768px]:w-[220px]"
+              className="about-portrait shrink-0 self-end min-[768px]:self-auto"
             >
-              {heroPhotos.map((photo, index) => (
-                <Image
-                  key={photo.src}
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(min-width: 768px) 220px, 100vw"
-                  preload={index === 0}
-                  className="h-auto w-full"
-                />
-              ))}
+              <Image
+                src="/images/about/main-tyler-image.jpeg"
+                alt="Tyler standing with arms outstretched in front of the Santa Monica pier sign"
+                fill
+                sizes="225px"
+                preload
+                className="object-cover object-center"
+              />
             </ScrollReveal>
           </section>
 
-          <hr className={`${dividerClassName} mt-[36px]`} />
+          <hr className={dividerClassName} />
 
-          <section className="py-[66px]" aria-label="Experience">
+          <section aria-label="Education">
+            <ScrollReveal>
+              <p className="text-[24px] font-medium leading-[1.4] tracking-normal text-black">
+                B.A. Anthropology / Digital Humanities Minor at UCLA
+              </p>
+            </ScrollReveal>
+          </section>
+
+          <hr className={dividerClassName} />
+
+          <section aria-label="Experience">
             <ul className="flex flex-col gap-8 min-[768px]:flex-row min-[768px]:gap-16">
               {experiences.map((experience, index) => (
                 <ScrollReveal
@@ -190,51 +179,44 @@ export default function AboutPage() {
 
           <hr className={dividerClassName} />
 
-          <section className="py-[66px]" aria-label="Education">
+          <section aria-label="Outside of design">
             <ScrollReveal>
-              <p className="text-[24px] font-medium leading-[1.4] tracking-normal text-black">
-                B.A. Anthropology / Digital Humanities Minor at UCLA
-              </p>
+              <h2 className="text-[24px] font-medium leading-[1.4] tracking-normal text-black">
+                Outside of design I’m adventuring outdoors!
+              </h2>
+            </ScrollReveal>
+
+            <ScrollReveal delay={70} className="about-outdoors mt-[35px]">
+              {outdoorPhotos.map((photo) => (
+                <figure
+                  key={photo.src}
+                  className="about-outdoors-item"
+                  tabIndex={0}
+                  aria-label={`${photo.alt}, ${photo.location}`}
+                >
+                  <span aria-hidden="true" className="about-polaroid-frame" />
+                  <div className="about-outdoors-image">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 768px) 174px, 45vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="about-polaroid-caption">
+                    {photo.location}
+                  </figcaption>
+                </figure>
+              ))}
             </ScrollReveal>
           </section>
 
           <hr className={dividerClassName} />
 
-          <section className="pt-[66px]" aria-label="Outside of design">
-            <ScrollReveal>
-              <h2 className="text-[24px] font-medium leading-[1.4] tracking-normal text-black">
-                Outside of design I’m
-              </h2>
-              <ul className="mt-5 list-disc space-y-3 pl-6 text-[20px] font-medium leading-[1.5] text-[#7B7B7B]">
-                <li>digging through a record store 💿</li>
-                <li>camping somewhere with no service 🏕️</li>
-                <li>
-                  spending several hours into a portrait I’ve spent too long on
-                  🖼️
-                </li>
-                <li>getting some exercise 🐐</li>
-              </ul>
-            </ScrollReveal>
-
-            <ScrollReveal delay={70} className="about-lifestyle mt-8">
-              {lifestylePhotos.map((photo) => (
-                <Image
-                  key={photo.src}
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(min-width: 768px) 190px, 45vw"
-                  className="about-lifestyle-image"
-                />
-              ))}
-            </ScrollReveal>
-          </section>
-
-          <p className="mt-[81px] text-center text-[20px] font-medium leading-[1.4] text-black">
+          <p className="text-center text-[20px] font-medium leading-[1.4] text-black">
             Artwork ↓
           </p>
-          <hr className={`${dividerClassName} mt-[66px]`} />
 
           <section className="mt-[66px]" aria-label="Artwork">
             <ScrollReveal>
