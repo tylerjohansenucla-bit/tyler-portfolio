@@ -27,23 +27,6 @@ export default function Home() {
               <span>Work</span>
             </div>
 
-            {/* No LA Metro case study page exists yet, so this card is not linked. */}
-            <ScrollReveal>
-              <ProjectCard
-                imageSrc="/images/la-metro-map.png"
-                imageAlt="LA Metro light map: a wooden wall map with illuminated train lines"
-                imageWidth={1024}
-                imageHeight={1024}
-                title="LA Metro Light Map"
-                subtitle="Bringing LA trains to the wall."
-                background="#F9EDC4"
-                imageScale={344 / 760}
-                preload
-              />
-            </ScrollReveal>
-
-            <hr className="project-divider" />
-
             <ScrollReveal>
               <ProjectCard
                 href="/greencure"
@@ -55,6 +38,7 @@ export default function Home() {
                 subtitle="Taking the guesswork out of plant care."
                 background="#D6F3A1"
                 imageScale={0.8}
+                preload
               />
             </ScrollReveal>
 
@@ -71,6 +55,23 @@ export default function Home() {
                 subtitle="Designing a clearer path to AI compliance."
                 background="#F6F5FC"
                 imageScale={0.85}
+              />
+            </ScrollReveal>
+
+            <hr className="project-divider" />
+
+            {/* No LA Metro case study page exists yet, so this card is not linked. */}
+            <ScrollReveal>
+              <ProjectCard
+                imageSrc="/images/la-metro-map.png"
+                imageAlt="LA Metro light map: a wooden wall map with illuminated train lines"
+                imageWidth={1024}
+                imageHeight={1024}
+                title="LA Metro Light Map"
+                subtitle="Bringing LA trains to the wall."
+                background="#F9EDC4"
+                imageScale={344 / 760}
+                status="in progress"
               />
             </ScrollReveal>
           </section>

@@ -8,8 +8,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1QZfZnhq4Gds8FkHP5jc41vYhUNDCYnfB/view?usp=sharing";
+const RESUME_URL = "/resume/Tyler_Johansen_Resume.pdf";
 
 const TOP_THRESHOLD = 40;
 const DIRECTION_THRESHOLD = 10;
@@ -203,9 +202,7 @@ function NavCluster({
                 rel="noopener noreferrer"
                 className={className}
               >
-                <span className={`text-link${isActive ? " is-active" : ""}`}>
-                  {item.label}
-                </span>
+                <span>{item.label}</span>
               </a>
             ) : (
               <Link
@@ -213,9 +210,7 @@ function NavCluster({
                 aria-current={isActive ? "page" : undefined}
                 className={className}
               >
-                <span className={`text-link${isActive ? " is-active" : ""}`}>
-                  {item.label}
-                </span>
+                <span>{item.label}</span>
               </Link>
             )}
           </li>

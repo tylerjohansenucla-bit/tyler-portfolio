@@ -21,6 +21,8 @@ type ProjectCardProps = {
   /** Rendered image width as a fraction of the 760px cover; the image is centered both ways. */
   imageScale: number;
   preload?: boolean;
+  /** Optional status label shown on the right of the title row. */
+  status?: string;
 };
 
 export function ProjectCard({
@@ -34,6 +36,7 @@ export function ProjectCard({
   background,
   imageScale,
   preload = false,
+  status,
 }: ProjectCardProps) {
   const content = (
     <>
@@ -57,9 +60,25 @@ export function ProjectCard({
         />
       </span>
       <span className="mt-4 block text-left">
-        <h2 className="text-[28px] font-medium leading-[34px] tracking-normal text-black">
-          {title}
-        </h2>
+        <span className="flex flex-wrap items-start justify-between gap-x-4">
+          <h2 className="min-w-0 text-[28px] font-medium leading-[34px] tracking-normal text-black">
+            {title}
+          </h2>
+          {status ? (
+            <span className="flex h-[34px] shrink-0 items-start text-[28px] font-medium leading-[34px] tracking-normal text-black">
+              <span>{status}</span>
+              {/* Icon top sits 19px below the cover (row starts 16px below it). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/icons/construction-fence.png"
+                alt=""
+                width={32}
+                height={32}
+                className="ml-2 mt-[3px] block h-8 w-8 max-w-none"
+              />
+            </span>
+          ) : null}
+        </span>
         <p className="mt-2 text-[16px] font-normal leading-[24px] tracking-normal text-[#979797]">
           {subtitle}
         </p>

@@ -51,7 +51,7 @@ export default function ComplyAiPage() {
 
         <main>
           <p className={`mt-20 ${captionClassName}`}>
-            <Link href="/" className="text-link">
+            <Link href="/">
               work
             </Link>
             {" < ComplyAI"}
