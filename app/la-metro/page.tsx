@@ -120,7 +120,7 @@ export default function LaMetroPage() {
             intro={
               <p className={bodyClassName}>
                 I pulled together wood relief maps, terrain studies and Metro
-                maps. Then I vouched for mixing stacked and engraved wood, noting
+                maps. Then I pushed for mixing stacked and engraved wood, noting
                 that muted colors would let the lights stand out.
               </p>
             }

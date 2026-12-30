@@ -12,6 +12,8 @@ type CaseStudyImageProps = {
   roundedClassName?: string;
   sizes?: string;
   preload?: boolean;
+  /** Serve the original file, for UI screenshots whose small text softens when recompressed. */
+  unoptimized?: boolean;
 };
 
 export function CaseStudyImage({
@@ -26,6 +28,7 @@ export function CaseStudyImage({
   roundedClassName,
   sizes,
   preload = false,
+  unoptimized = false,
 }: CaseStudyImageProps) {
   if (src && width && height) {
     return (
@@ -36,6 +39,7 @@ export function CaseStudyImage({
         height={height}
         sizes={sizes}
         preload={preload}
+        unoptimized={unoptimized}
         className={`h-auto max-w-full ${roundedClassName ?? ""} ${className ?? "w-full"}`}
       />
     );
