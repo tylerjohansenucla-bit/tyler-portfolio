@@ -49,67 +49,59 @@ export default function LaMetroPage() {
         <CaseStudyNav items={laMetroNavItems} />
 
         <main>
-          <p className={`mt-20 ${captionClassName}`}>
-            <Link href="/">
-              work
-            </Link>
-            {" < LA Metro Light Map"}
-          </p>
-          <h1 className="type-hero-case mt-3 font-medium text-black">
-            Making a Metro map worth
-            <br className="hidden md:block" /> stopping for
-          </h1>
-
-          <ScrollReveal>
-            <div className="mt-8 flex aspect-[760/458] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#F9EDC4]">
-              <Image
-                src="/images/la-metro-map.png"
-                alt="The finished light map: a layered wood map of Los Angeles with Metro lines lit in color"
-                width={1024}
-                height={1024}
-                preload
-                sizes="(min-width: 1200px) 376px, 50vw"
-                className="h-auto w-[49.5%]"
-              />
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={70}>
-            <div className="mt-6 grid grid-cols-1 gap-6 min-[520px]:grid-cols-3">
-              <div>
-                <p className={`${captionClassName} m-0`}>Role</p>
-                <p className={metaValueClassName}>
-                  Project lead,
-                  <br />
-                  early design
-                </p>
-              </div>
-              <div>
-                <p className={`${captionClassName} m-0`}>Timeline</p>
-                <p className={metaValueClassName}>
-                  10 weeks,
-                  <br />
-                  Fall 2026
-                </p>
-              </div>
-              <div>
-                <p className={`${captionClassName} m-0`}>Team</p>
-                <p className={metaValueClassName}>
-                  10 students: design,
-                  <br />
-                  mechanical, CS
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
           <section id="overview" className="scroll-mt-24">
+            <p className={`mt-20 ${captionClassName}`}>
+              <Link href="/">
+                work
+              </Link>
+              {" < LA Metro Light Map"}
+            </p>
+            <h1 className="type-hero-case mt-3 font-medium text-black">
+              Making a Metro map worth
+              <br className="hidden md:block" /> stopping for
+            </h1>
+
             <ScrollReveal>
-              <p className="mt-6 text-[16px] font-medium leading-[26.72px] text-[#777777]">
-                A light-up LA Metro map built from layered wood and LEDs. I led
-                the team, with Michael Jay as mechanical lead, and did much of
-                the early design. Here is how it came together.
-              </p>
+              <div className="mt-8 flex aspect-[760/458] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#F9EDC4]">
+                <Image
+                  src="/images/la-metro-map.png"
+                  alt="The finished light map: a layered wood map of Los Angeles with Metro lines lit in color"
+                  width={1024}
+                  height={1024}
+                  preload
+                  sizes="(min-width: 1200px) 376px, 50vw"
+                  className="h-auto w-[49.5%]"
+                />
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={70}>
+              <div className="mt-6 grid grid-cols-1 gap-6 min-[520px]:grid-cols-3">
+                <div>
+                  <p className={`${captionClassName} m-0`}>Role</p>
+                  <p className={metaValueClassName}>
+                    Project lead,
+                    <br />
+                    early design
+                  </p>
+                </div>
+                <div>
+                  <p className={`${captionClassName} m-0`}>Timeline</p>
+                  <p className={metaValueClassName}>
+                    10 weeks,
+                    <br />
+                    Fall 2026
+                  </p>
+                </div>
+                <div>
+                  <p className={`${captionClassName} m-0`}>Team</p>
+                  <p className={metaValueClassName}>
+                    10 students: design,
+                    <br />
+                    mechanical, CS
+                  </p>
+                </div>
+              </div>
             </ScrollReveal>
           </section>
 
