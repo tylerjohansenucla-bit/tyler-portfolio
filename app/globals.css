@@ -790,8 +790,9 @@ html.artwork-lightbox-open body > :not(.artwork-lightbox) {
 .site-nav-float {
   box-sizing: border-box;
   display: flex;
-  width: 447px;
-  height: 58px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 28px;
   align-items: center;
   justify-content: center;
   gap: 28px;
@@ -813,13 +814,10 @@ html.artwork-lightbox-open body > :not(.artwork-lightbox) {
 }
 
 @media (max-width: 767px) {
+  /* Links keep 44px touch targets on mobile, so trim the pill padding to keep its height compact. */
   .site-nav-float {
-    width: calc(100% - 32px);
-    gap: 16px;
-  }
-
-  .site-nav-float nav ul {
-    gap: 16px;
+    padding-top: 7px;
+    padding-bottom: 7px;
   }
 }
 

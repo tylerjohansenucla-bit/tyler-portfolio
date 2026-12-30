@@ -60,9 +60,9 @@ export default function Home() {
 
             <hr className="project-divider" />
 
-            {/* No LA Metro case study page exists yet, so this card is not linked. */}
             <ScrollReveal>
               <ProjectCard
+                href="/la-metro"
                 imageSrc="/images/la-metro-map.png"
                 imageAlt="LA Metro light map: a wooden wall map with illuminated train lines"
                 imageWidth={1024}
@@ -71,7 +71,6 @@ export default function Home() {
                 subtitle="Bringing LA trains to the wall."
                 background="#F9EDC4"
                 imageScale={344 / 760}
-                status="in progress"
               />
             </ScrollReveal>
           </section>

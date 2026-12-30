@@ -137,6 +137,7 @@ function surfaceAt(x: number, y: number): Rgb {
 function sampleUnderPill(pill: HTMLElement) {
   const rect = pill.getBoundingClientRect();
   if (rect.width < 8) return formatRgb(WHITE);
+  const sampleHeight = rect.height || PILL_SAMPLE_HEIGHT;
 
   const xs = [0.28, 0.5, 0.72];
   const ys = [0.3, 0.5, 0.7];
@@ -149,7 +150,7 @@ function sampleUnderPill(pill: HTMLElement) {
       const tint = toSubtleTint(
         surfaceAt(
           rect.left + rect.width * x,
-          PILL_SAMPLE_TOP + PILL_SAMPLE_HEIGHT * y,
+          PILL_SAMPLE_TOP + sampleHeight * y,
         ),
       );
       r += tint.r;
@@ -351,13 +352,6 @@ export function SiteNav({ active }: SiteNavProps) {
           className="site-nav-float"
           style={{ backgroundColor: pillBackground }}
         >
-          <Link
-            href="/"
-            className="inline-flex items-center text-base font-bold text-black max-md:min-h-11"
-            tabIndex={showFloating ? undefined : -1}
-          >
-            TJ
-          </Link>
           <nav aria-label="Primary">
             <NavCluster
               active={active}
