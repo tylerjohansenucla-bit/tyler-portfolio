@@ -47,14 +47,16 @@ export default function Home() {
             <ScrollReveal>
               <ProjectCard
                 href="/complyai"
-                imageSrc="/images/complyai-cover.png"
+                imageSrc="/images/complyai/redesign/hero-laptop.png"
                 imageAlt="ComplyAI gap analysis dashboard on a laptop"
                 imageWidth={1520}
-                imageHeight={1268}
+                imageHeight={960}
                 title="ComplyAI"
                 subtitle="Designing a clearer path to AI compliance."
-                background="#F6F5FC"
-                imageScale={0.85}
+                background="#F3F2F6"
+                imageScale={0.92}
+                imageShiftUp={(15 * 0.92) / 1520}
+                unoptimized
               />
             </ScrollReveal>
 

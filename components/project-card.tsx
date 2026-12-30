@@ -21,6 +21,10 @@ type ProjectCardProps = {
   /** Rendered image width as a fraction of the 760px cover; the image is centered both ways. */
   imageScale: number;
   preload?: boolean;
+  /** Serve the file as-is so its embedded background matches `background` exactly. */
+  unoptimized?: boolean;
+  /** Optically recenters artwork that sits low in its image: upward shift as a fraction of the cover width. */
+  imageShiftUp?: number;
 };
 
 export function ProjectCard({
@@ -34,6 +38,8 @@ export function ProjectCard({
   background,
   imageScale,
   preload = false,
+  unoptimized = false,
+  imageShiftUp = 0,
 }: ProjectCardProps) {
   const content = (
     <>
@@ -47,9 +53,14 @@ export function ProjectCard({
           width={imageWidth}
           height={imageHeight}
           preload={preload}
+          unoptimized={unoptimized}
           sizes="(min-width: 1200px) 760px, 100vw"
           className="project-card-cover block h-auto max-w-none shrink-0"
-          style={{ width: `${imageScale * 100}%` }}
+          style={{
+            width: `${imageScale * 100}%`,
+            // In the centering flex row, a negative top margin of 2x moves the image up by x.
+            marginTop: imageShiftUp ? `${-2 * imageShiftUp * 100}%` : undefined,
+          }}
         />
         <span
           aria-hidden="true"

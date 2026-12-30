@@ -479,7 +479,7 @@ export default function ComplyAiPage() {
                 label="Walkthrough of the three ComplyAI screens: why the system is high-risk, what to fix and how to fix it"
                 width={1520}
                 height={988}
-                className="mt-12 w-full rounded-[10px]"
+                className="mt-12 w-full rounded-[14px] border border-[#DBDBDB]"
                 backgroundClassName="bg-white"
               />
             </ScrollReveal>
